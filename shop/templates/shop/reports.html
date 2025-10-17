@@ -1,0 +1,38 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Отчеты - Fashion Store{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Топ товаров по продажам</h2>
+        <a class="btn btn-outline-primary" href="{% url 'report_top_products_csv' %}">Экспорт CSV</a>
+    </div>
+    <canvas id="topChart" height="120"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+const labels = {{ labels|safe }};
+const qty = {{ qty|safe }};
+const revenue = {{ revenue|safe }};
+
+const ctx = document.getElementById('topChart');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: labels,
+    datasets: [
+      { label: 'Штук', data: qty, backgroundColor: 'rgba(54, 162, 235, 0.6)' },
+      { label: 'Выручка', data: revenue, backgroundColor: 'rgba(255, 99, 132, 0.6)' }
+    ]
+  },
+  options: {
+    responsive: true,
+    scales: { y: { beginAtZero: true } }
+  }
+});
+</script>
+{% endblock %}
+
+

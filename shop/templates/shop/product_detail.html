@@ -1,0 +1,145 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}{{ product.name }} - Fashion Store{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <div class="col-md-6">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" class="img-fluid rounded" alt="{{ product.name }}">
+            {% else %}
+                <div class="bg-light rounded d-flex align-items-center justify-content-center" style="height: 400px;">
+                    <i class="fas fa-image fa-5x text-muted"></i>
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="col-md-6">
+            <h1>{{ product.name }}</h1>
+            <div class="mb-3">
+                <span class="h3 text-primary">{{ product.price }} ₽</span>
+                {% if average_rating > 0 %}
+                    <div class="mt-2">
+                        {% for i in "12345" %}
+                            {% if forloop.counter <= average_rating %}
+                                <i class="fas fa-star text-warning"></i>
+                            {% else %}
+                                <i class="far fa-star text-warning"></i>
+                            {% endif %}
+                        {% endfor %}
+                        <span class="ms-2 text-muted">({{ average_rating|floatformat:1 }})</span>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <p class="lead">{{ product.description }}</p>
+            
+            <div class="mb-3">
+                <strong>Категория:</strong> 
+                {% if product.category %}
+                    <a href="{% url 'category_detail' product.category.id %}">{{ product.category.name }}</a>
+                {% else %}
+                    Не указана
+                {% endif %}
+            </div>
+            
+            <div class="mb-3">
+                <strong>Наличие:</strong> 
+                {% if product.stock_quantity > 0 %}
+                    <span class="text-success">В наличии ({{ product.stock_quantity }} шт.)</span>
+                {% else %}
+                    <span class="text-danger">Нет в наличии</span>
+                {% endif %}
+            </div>
+            
+            {% if user.is_authenticated %}
+                {% if product.stock_quantity > 0 %}
+                    <form method="post" action="{% url 'add_to_cart' product.id %}" class="mb-4">
+                        {% csrf_token %}
+                        <div class="row align-items-center">
+                            <div class="col-auto">
+                                <label for="quantity" class="form-label">Количество:</label>
+                            </div>
+                            <div class="col-auto">
+                                <input type="number" name="quantity" id="quantity" value="1" min="1" max="{{ product.stock_quantity }}" class="form-control" style="width: 80px;">
+                            </div>
+                            <div class="col-auto">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-shopping-cart"></i> В корзину
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                {% else %}
+                    <button class="btn btn-secondary btn-lg" disabled>
+                        <i class="fas fa-times"></i> Нет в наличии
+                    </button>
+                {% endif %}
+            {% else %}
+                <div class="alert alert-info">
+                    <a href="{% url 'login' %}" class="btn btn-primary">Войдите</a> чтобы добавить товар в корзину
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Отзывы -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <h3>Отзывы</h3>
+            
+            {% if user.is_authenticated %}
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5>Оставить отзыв</h5>
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label for="rating" class="form-label">Оценка</label>
+                                {{ review_form.rating }}
+                            </div>
+                            <div class="mb-3">
+                                <label for="review" class="form-label">Отзыв</label>
+                                {{ review_form.review }}
+                            </div>
+                            <button type="submit" class="btn btn-primary">Отправить отзыв</button>
+                        </form>
+                    </div>
+                </div>
+            {% endif %}
+            
+            {% if reviews %}
+                {% for review in reviews %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6 class="card-title">{{ review.user.username }}</h6>
+                                <div class="mb-2">
+                                    {% for i in "12345" %}
+                                        {% if forloop.counter <= review.rating %}
+                                            <i class="fas fa-star text-warning"></i>
+                                        {% else %}
+                                            <i class="far fa-star text-warning"></i>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <small class="text-muted">{{ review.created_at|date:"d.m.Y" }}</small>
+                        </div>
+                        <p class="card-text">{{ review.review }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-comments fa-3x text-muted mb-3"></i>
+                    <h5>Пока нет отзывов</h5>
+                    <p class="text-muted">Будьте первым, кто оставит отзыв об этом товаре!</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}О нас - Fashion Store{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="text-center mb-5">О нас</h1>
+            
+            <div class="text-center mb-5">
+                <i class="fas fa-tshirt fa-5x text-primary mb-4"></i>
+                <h2>Fashion Store</h2>
+                <p class="lead">Ваш надежный партнер в мире моды</p>
+            </div>
+            
+            <div class="row mb-5">
+                <div class="col-md-6">
+                    <h3>Наша миссия</h3>
+                    <p>Мы стремимся сделать модную одежду доступной для каждого, предлагая качественные товары по разумным ценам. Наша цель - помочь вам выглядеть стильно и чувствовать себя уверенно в любой ситуации.</p>
+                </div>
+                <div class="col-md-6">
+                    <h3>Наши ценности</h3>
+                    <ul>
+                        <li>Качество превыше всего</li>
+                        <li>Доступные цены</li>
+                        <li>Отличный сервис</li>
+                        <li>Быстрая доставка</li>
+                        <li>Забота об окружающей среде</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="row mb-5">
+                <div class="col-md-4 text-center">
+                    <i class="fas fa-award fa-3x text-primary mb-3"></i>
+                    <h4>Качество</h4>
+                    <p>Мы тщательно отбираем поставщиков и проверяем каждый товар перед отправкой</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <i class="fas fa-shipping-fast fa-3x text-primary mb-3"></i>
+                    <h4>Доставка</h4>
+                    <p>Быстрая и надежная доставка по всей России в кратчайшие сроки</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <i class="fas fa-headset fa-3x text-primary mb-3"></i>
+                    <h4>Поддержка</h4>
+                    <p>Наша служба поддержки всегда готова помочь вам с любыми вопросами</p>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <h3>Присоединяйтесь к нам!</h3>
+                <p>Станьте частью нашего сообщества модных людей</p>
+                <a href="{% url 'register' %}" class="btn btn-primary btn-lg">Зарегистрироваться</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

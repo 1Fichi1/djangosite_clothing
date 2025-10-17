@@ -1,0 +1,100 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Главная - Fashion Store{% endblock %}
+
+{% block content %}
+<!-- Героическая секция -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Модная одежда для всей семьи</h1>
+                <p class="lead mb-4">Откройте для себя последние тенденции моды в нашем интернет-магазине. Качественная одежда по доступным ценам.</p>
+                <a href="{% url 'product_list' %}" class="btn btn-light btn-lg">Перейти к каталогу</a>
+            </div>
+            <div class="col-lg-6 text-center">
+                <i class="fas fa-tshirt" style="font-size: 200px; opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Категории -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Наши категории</h2>
+        <div class="row">
+            {% for category in categories %}
+            <div class="col-md-4 col-lg-2 mb-4">
+                <div class="card product-card h-100 text-center">
+                    <div class="card-body d-flex flex-column justify-content-center">
+                        <i class="fas fa-tshirt fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">{{ category.name }}</h5>
+                        <a href="{% url 'category_detail' category.id %}" class="btn btn-outline-primary mt-auto">Смотреть</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Популярные товары -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Популярные товары</h2>
+        <div class="row">
+            {% for product in featured_products %}
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card product-card h-100">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" class="card-img-top product-image" alt="{{ product.name }}">
+                    {% else %}
+                        <div class="card-img-top product-image bg-light d-flex align-items-center justify-content-center">
+                            <i class="fas fa-image fa-3x text-muted"></i>
+                        </div>
+                    {% endif %}
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                        <p class="card-text text-muted">{{ product.description|truncatewords:15 }}</p>
+                        <div class="mt-auto">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 text-primary">{{ product.price }} ₽</span>
+                                <a href="{% url 'product_detail' product.id %}" class="btn btn-primary">Подробнее</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'product_list' %}" class="btn btn-outline-primary btn-lg">Смотреть все товары</a>
+        </div>
+    </div>
+</section>
+
+<!-- Преимущества -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Почему выбирают нас</h2>
+        <div class="row">
+            <div class="col-md-4 text-center mb-4">
+                <i class="fas fa-shipping-fast fa-3x text-primary mb-3"></i>
+                <h4>Быстрая доставка</h4>
+                <p class="text-muted">Доставляем заказы по всей России в кратчайшие сроки</p>
+            </div>
+            <div class="col-md-4 text-center mb-4">
+                <i class="fas fa-shield-alt fa-3x text-primary mb-3"></i>
+                <h4>Гарантия качества</h4>
+                <p class="text-muted">Все товары проходят строгий контроль качества</p>
+            </div>
+            <div class="col-md-4 text-center mb-4">
+                <i class="fas fa-headset fa-3x text-primary mb-3"></i>
+                <h4>Поддержка 24/7</h4>
+                <p class="text-muted">Наша служба поддержки работает круглосуточно</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
